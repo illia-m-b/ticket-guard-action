@@ -33,7 +33,7 @@ jobs:
         with:
           persist-credentials: false
           show-progress: false
-      - uses: github/codeql-action/init@v4.39.4
+      - uses: github/codeql-action/init@v4.39.5
         with:
           languages: ${{ matrix.language }}
           build-mode: none
@@ -47,6 +47,6 @@ jobs:
               - 'test/**'
               - '**/*.test.ts'
               - '**/*.test-d.ts'
-      - uses: github/codeql-action/analyze@v4.39.4
+      - uses: github/codeql-action/analyze@v4.39.5
         with:
           category: '/language:${{ matrix.language }}'
