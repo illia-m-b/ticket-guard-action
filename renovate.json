@@ -46,6 +46,17 @@
       "datasourceTemplate": "github-releases",
       "extractVersionTemplate": "^v?(?<version>.+)$",
       "depTypeTemplate": "action"
+    },
+    {
+      "customType": "regex",
+      "description": "Update gh-actions-lock extension in GitHub Actions workflows",
+      "managerFilePatterns": ["/(^|/)\\.github/workflows/actionlint\\.ya?ml$/"],
+      "matchStrings": [
+        "LOCK_PIN:\\s*['\"]?(?<currentValue>v?[0-9]+\\.[0-9]+\\.[0-9]+[^\\s'\"\\\\]*)"
+      ],
+      "depNameTemplate": "github/gh-actions-lock",
+      "datasourceTemplate": "github-releases",
+      "depTypeTemplate": "action"
     }
   ],
   "packageRules": [
@@ -80,9 +91,14 @@
       "automerge": false
     },
     {
-      "description": "Batch non-major GitHub Actions digests and versions into a single Sunday PR",
+      "description": "Disable inline SHA pinning for GitHub Actions because actions.lock manages commit pins",
+      "matchManagers": ["github-actions"],
+      "pinDigests": false
+    },
+    {
+      "description": "Batch non-major GitHub Actions updates into a single Sunday PR",
       "matchManagers": ["github-actions", "custom.regex"],
-      "matchUpdateTypes": ["minor", "patch", "digest", "pinDigest"],
+      "matchUpdateTypes": ["minor", "patch"],
       "groupName": "GitHub Actions workflows",
       "semanticCommitType": "ci",
       "semanticCommitScope": "actions",

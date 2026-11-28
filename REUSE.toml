@@ -18,6 +18,7 @@ SPDX-License-Identifier = "CC0-1.0"
 
 [[annotations]]
 path = [
+  ".github/workflows/actions.lock",
   ".release-please-manifest.json",
   "dist/THIRD-PARTY-LICENSES.txt",
   "pnpm-lock.yaml",
