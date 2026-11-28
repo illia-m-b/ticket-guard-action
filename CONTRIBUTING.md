@@ -36,9 +36,8 @@ This project strictly adheres to:
 To configure your development environment:
 
 1. [Fork][fork] this repository and clone your fork.
-2. Ensure you have the exact runtime versions of [Node.js][node]
-   and [PNPM][pnpm] specified in [`devEngines`](package.json).
-   PNPM [manages][runtime-management] Node.js runtime downloads automatically.
+2. Install [PNPM][pnpm] (as specified in [`devEngines`](package.json)); PNPM
+   [manages][runtime-management] runtimes automatically.
 
 3. Install project dependencies:
 
@@ -124,7 +123,6 @@ Before submitting your pull request:
 [lefthook]: https://lefthook.dev/
 [markdownlint-cli2]: https://github.com/DavidAnson/markdownlint-cli2
 [new-issue]: https://github.com/illia-m-b/ticket-guard-action/issues/new/choose
-[node]: https://nodejs.org/en/download
 [oxfmt]: https://oxc.rs/docs/guide/usage/formatter
 [oxlint]: https://oxc.rs/docs/guide/usage/linter
 [pnpm]: https://pnpm.io/

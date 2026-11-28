@@ -44,8 +44,9 @@ pnpm pkg get bugs.email
 
 Ticket Guard Action implements defensive supply-chain controls:
 
-- **Immutable Pinning**: All GitHub Actions are pinned to full commit SHAs with
-  release tag comments. All Node dependencies are pinned to exact versions.
+- **Immutable Pinning**: All GitHub Actions are pinned to commit SHAs in
+  `.github/workflows/actions.lock` via `gh actions-lock`. All Node
+  dependencies are pinned to exact versions.
 - **Dependency Quarantine**: Automated dependency upgrades enforced via
   Renovate include a mandatory 3-day release age threshold
   (`minimumReleaseAge: "3 days"`) to guard against compromised upstream
