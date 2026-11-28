@@ -7,9 +7,13 @@
     ":approveMajorUpdates"
   ],
   "timezone": "Europe/Kyiv",
+  "assignees": ["illia-m-b"],
+  "osvVulnerabilityAlerts": true,
   "semanticCommits": "enabled",
   "commitMessageLowerCase": "auto",
-  "rebaseWhen": "auto",
+  "minimumReleaseAge": "3 days",
+  "minimumReleaseAgeBehaviour": "timestamp-optional",
+  "rebaseWhen": "conflicted",
   "platformAutomerge": true,
   "automergeType": "pr",
   "prConcurrentLimit": 5,
@@ -19,10 +23,12 @@
   "ignorePaths": ["**/node_modules/**", "test/**"],
   "lockFileMaintenance": {
     "enabled": true,
-    "schedule": ["* 0-5 * * 6"],
+    "schedule": ["* 0-5 1 * *"],
+    "minimumReleaseAge": null,
     "automerge": true,
     "automergeType": "pr",
-    "platformAutomerge": true
+    "platformAutomerge": true,
+    "rebaseWhen": "behind-base-branch"
   },
   "vulnerabilityAlerts": {
     "enabled": true,
@@ -45,7 +51,7 @@
       "depNameTemplate": "rhysd/actionlint",
       "datasourceTemplate": "github-releases",
       "extractVersionTemplate": "^v?(?<version>.+)$",
-      "depTypeTemplate": "action"
+      "depTypeTemplate": "cli"
     },
     {
       "customType": "regex",
@@ -56,47 +62,22 @@
       ],
       "depNameTemplate": "github/gh-actions-lock",
       "datasourceTemplate": "github-releases",
-      "depTypeTemplate": "action"
+      "depTypeTemplate": "cli"
     }
   ],
   "packageRules": [
     {
+      "description": "Skip broken lefthook 2.2.2 release",
       "matchPackageNames": ["lefthook"],
       "allowedVersions": "!/^2\\.2\\.2$/"
     },
     {
-      "description": "Batch and automerge stable (1.x+) devDependencies on Monday morning with 3-day quarantine",
-      "matchDepTypes": ["devDependencies"],
-      "matchUpdateTypes": ["minor", "patch"],
-      "matchCurrentVersion": "!/^0/",
-      "groupName": "devDependencies (non-major)",
-      "semanticCommitType": "chore",
-      "semanticCommitScope": "deps",
-      "commitMessageTopic": "devDependencies (non-major)",
-      "schedule": ["* 0-5 * * 1"],
-      "minimumReleaseAge": "3 days",
-      "automerge": true,
-      "automergeType": "pr",
-      "platformAutomerge": true
-    },
-    {
-      "description": "Separate 0.x devDependencies without automerge due to SemVer breaking change risk",
-      "matchDepTypes": ["devDependencies"],
-      "matchUpdateTypes": ["minor", "patch"],
-      "matchCurrentVersion": "/^0/",
-      "semanticCommitType": "chore",
-      "semanticCommitScope": "deps",
-      "schedule": ["* 0-5 * * 1"],
-      "minimumReleaseAge": "3 days",
-      "automerge": false
-    },
-    {
-      "description": "Disable inline SHA pinning for GitHub Actions because actions.lock manages commit pins",
-      "matchManagers": ["github-actions"],
+      "description": "Disable inline SHA pinning for GitHub Actions and workflow CLI binaries",
+      "matchManagers": ["github-actions", "custom.regex"],
       "pinDigests": false
     },
     {
-      "description": "Batch non-major GitHub Actions updates into a single Sunday PR",
+      "description": "Batch non-major GitHub Actions and workflow CLI updates on Sunday",
       "matchManagers": ["github-actions", "custom.regex"],
       "matchUpdateTypes": ["minor", "patch"],
       "groupName": "GitHub Actions workflows",
@@ -107,25 +88,46 @@
       "automerge": false
     },
     {
-      "description": "Runtime dependencies - isolated PRs with 'fix' type to trigger release-please patch releases",
+      "description": "Batch and automerge stable (1.x+) npm devDependencies on Monday",
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchCurrentVersion": "!/^0/",
+      "groupName": "devDependencies (non-major)",
+      "semanticCommitType": "chore",
+      "semanticCommitScope": "deps",
+      "commitMessageTopic": "devDependencies (non-major)",
+      "schedule": ["* 0-5 * * 1"],
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": true,
+      "rebaseWhen": "behind-base-branch"
+    },
+    {
+      "description": "Keep runtime dependencies isolated with fix commit type on Tuesday to trigger release-please patch releases",
+      "matchManagers": ["npm"],
       "matchDepTypes": ["dependencies"],
       "matchUpdateTypes": ["minor", "patch"],
       "semanticCommitType": "fix",
       "semanticCommitScope": "deps",
       "schedule": ["* 0-5 * * 2"],
-      "minimumReleaseAge": "3 days",
       "automerge": false
     },
     {
-      "description": "Runtime dependencies major updates - trigger breaking change release in release-please",
-      "matchDepTypes": ["dependencies"],
-      "matchUpdateTypes": ["major"],
-      "commitMessagePrefix": "fix(deps)!:",
-      "labels": ["breaking"],
+      "description": "Batch 0.x npm devDependencies without automerge on Wednesday due to SemVer breaking change risk",
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchCurrentVersion": "/^0/",
+      "groupName": "devDependencies (0.x)",
+      "semanticCommitType": "chore",
+      "semanticCommitScope": "deps",
+      "commitMessageTopic": "devDependencies (0.x)",
+      "schedule": ["* 0-5 * * 3"],
       "automerge": false
     },
     {
-      "description": "Node.js engine and pnpm package manager updates",
+      "description": "Batch non-major Node.js and pnpm toolchain updates on Thursday",
       "matchDepTypes": [
         "engines",
         "devEngines.runtime",
@@ -133,9 +135,32 @@
         "packageManager"
       ],
       "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "Node.js and pnpm",
       "semanticCommitType": "chore",
       "semanticCommitScope": "deps",
-      "schedule": ["* 0-5 * * 0"],
+      "commitMessageTopic": "Node.js and pnpm",
+      "schedule": ["* 0-5 * * 4"],
+      "automerge": false
+    },
+    {
+      "description": "Batch non-major Python devDependencies on Friday without automerge because pnpm manages pylock.toml",
+      "matchManagers": ["poetry", "pep621"],
+      "matchDatasources": ["pypi"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "Python devDependencies",
+      "semanticCommitType": "chore",
+      "semanticCommitScope": "deps",
+      "commitMessageTopic": "Python devDependencies",
+      "schedule": ["* 0-5 * * 5"],
+      "automerge": false
+    },
+    {
+      "description": "Mark runtime dependency major updates as breaking fixes for release-please",
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["dependencies"],
+      "matchUpdateTypes": ["major"],
+      "commitMessagePrefix": "fix(deps)!:",
+      "labels": ["breaking"],
       "automerge": false
     },
     {

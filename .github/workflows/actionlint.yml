@@ -38,7 +38,12 @@ jobs:
           gh release download "v${VERSION}" \
             --repo rhysd/actionlint \
             --pattern "${ARCHIVE}"
-          gh attestation verify -R rhysd/actionlint "${ARCHIVE}"
+          gh attestation verify \
+            -R rhysd/actionlint \
+            --signer-workflow "rhysd/actionlint/.github/workflows/release.yaml" \
+            --source-ref "refs/tags/v${VERSION}" \
+            --deny-self-hosted-runners \
+            "${ARCHIVE}"
           tar -xzf "${ARCHIVE}" actionlint
           echo "${TOOL_DIR}" >> "${GITHUB_PATH}"
         env:
@@ -52,8 +57,20 @@ jobs:
           actionlint -color
       - run: |
           set -euo pipefail
-          gh extension install github/gh-actions-lock --pin "${LOCK_PIN}"
-          gh actions-lock --verify
+          TOOL_DIR="${RUNNER_TEMP}/gh-actions-lock"
+          mkdir -p "${TOOL_DIR}"
+          gh release download "${LOCK_PIN}" \
+            --repo github/gh-actions-lock \
+            --pattern linux-amd64 \
+            --dir "${TOOL_DIR}"
+          gh attestation verify \
+            -R github/gh-actions-lock \
+            --signer-workflow "github/gh-actions-lock/.github/workflows/release.yml" \
+            --source-ref "refs/tags/${LOCK_PIN}" \
+            --deny-self-hosted-runners \
+            "${TOOL_DIR}/linux-amd64"
+          chmod +x "${TOOL_DIR}/linux-amd64"
+          "${TOOL_DIR}/linux-amd64" --verify
         env:
           GH_TOKEN: ${{ github.token }}
           LOCK_PIN: v0.5.1
