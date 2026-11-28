@@ -4,6 +4,9 @@
 [default]
 locale = "en-us"
 
+[default.extend-identifiers]
+minimumReleaseAgeBehaviour = "minimumReleaseAgeBehaviour"
+
 [files]
 extend-exclude = [
   ".git/",
