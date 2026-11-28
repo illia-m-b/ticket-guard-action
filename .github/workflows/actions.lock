@@ -6,6 +6,7 @@ workflows:
     '.github/workflows/actionlint.yml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/ci.yml':
+        - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
         - 'crate-ci/typos@v1.52.2'
         - 'pnpm/setup@v3.2.0'
@@ -21,10 +22,6 @@ workflows:
         - 'actions/create-github-app-token@v3.4.0'
         - 'dsanders11/github-app-commit-action@v2.1.0'
         - 'googleapis/release-please-action@v5.0.0'
-        - 'pnpm/setup@v3.2.0'
-    '.github/workflows/stryker.yml':
-        - 'actions/cache@v6.1.0'
-        - 'actions/checkout@v7.0.1'
         - 'pnpm/setup@v3.2.0'
     '.github/workflows/ticket-guard.yml':
         - 'illia-m-b/ticket-guard-action@v1.0.0'

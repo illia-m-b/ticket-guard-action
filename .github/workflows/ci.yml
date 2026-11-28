@@ -15,7 +15,7 @@ concurrency:
 jobs:
   ci:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 15
     permissions:
       contents: read
     steps:
@@ -38,3 +38,22 @@ jobs:
           require-lockfile: true
           save-cache: ${{ github.event_name == 'push' }}
       - run: pnpm exec lefthook run pre-push --all-files
+      - uses: actions/cache@v6.1.0
+        with:
+          path: reports/stryker-incremental.json
+          key: >-
+            stryker-${{ runner.os }}-${{
+              hashFiles(
+                'src/**',
+                'test/**',
+                'stryker.config.json',
+                'vitest.config.ts',
+                'tsconfig.json',
+                'pnpm-lock.yaml',
+                'package.json'
+              )
+            }}
+          restore-keys: stryker-${{ runner.os }}-
+      - run: pnpm stryker run
+        env:
+          STRYKER_DASHBOARD_API_KEY: ${{ secrets.STRYKER_DASHBOARD_API_KEY }}
