@@ -5,7 +5,8 @@
 blockExoticSubdeps: true
 trustPolicy: no-downgrade
 trustPolicyExclude:
-  - tsrs@0.25.0-ts7.1.0-beta
+  - tsrs@7.1.0-beta.tsrs6
+trustPolicyExcludePrune: true
 minimumReleaseAge: 1440
 nodeLinker: isolated
 shamefullyHoist: false
