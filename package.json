@@ -80,12 +80,12 @@
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.24.0",
+      "version": "12.25.1",
       "onFail": "error"
     },
     "runtime": {
       "name": "node",
-      "version": "24.22.3",
+      "version": "24.23.0",
       "onFail": "error"
     }
   },
