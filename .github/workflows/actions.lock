@@ -13,8 +13,9 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'github/codeql-action@v4.39.5'
     '.github/workflows/pr-cleanup.yml': []
-    '.github/workflows/pr-title-lint.yml':
+    '.github/workflows/pr.yml':
         - 'amannn/action-semantic-pull-request@v6.1.4'
+        - 'illia-m-b/ticket-guard-action@v1.0.1'
     '.github/workflows/release.yml':
         - 'actions/attest@v4.2.2'
         - 'actions/checkout@v7.0.1'
@@ -22,8 +23,6 @@ workflows:
         - 'dsanders11/github-app-commit-action@v2.1.0'
         - 'googleapis/release-please-action@v5.0.0'
         - 'pnpm/setup@v3.2.0'
-    '.github/workflows/ticket-guard.yml':
-        - 'illia-m-b/ticket-guard-action@v1.0.1'
 dependencies:
     'actions/attest@v4.2.2':
         ref: 'v4.2.2'

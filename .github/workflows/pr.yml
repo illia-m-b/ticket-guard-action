@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 ---
 # yamllint disable rule:line-length
-name: pr-title-lint
+name: pr
 'on':
   pull_request:
     branches:
@@ -17,10 +17,11 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  pr-title-lint:
+  pr:
     runs-on: ubuntu-slim
     timeout-minutes: 3
     permissions:
+      issues: read
       pull-requests: read
     steps:
       - uses: amannn/action-semantic-pull-request@v6.1.4
@@ -33,3 +34,13 @@ jobs:
             an issue ticket number.
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: illia-m-b/ticket-guard-action@v1.0.1
+        with:
+          extract-from: pr-body
+          forbidden-labels: |
+            invalid
+            question
+            wontfix
+          ignore-actors: |
+            illia-m-b-automation[bot]
+            renovate[bot]
