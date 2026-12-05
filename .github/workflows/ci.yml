@@ -31,7 +31,6 @@ jobs:
             github.event.pull_request.user.login == 'illia-m-b-automation[bot]'
           )
         run: git diff --quiet HEAD^1 HEAD -- dist/
-      - uses: crate-ci/typos@v1.52.2
       - uses: pnpm/setup@v3.2.0
         with:
           cache: true

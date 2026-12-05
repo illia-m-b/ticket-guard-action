@@ -47,6 +47,7 @@ Run `pnpm lint [files...]` to analyze TypeScript code.
 Run `pnpm fmt [files...]` to format source files.
 Run `pnpm lint:md` to fix Markdown files.
 Run `pnpm test` to execute test suite with coverage.
+Run `pnpm typos` to check repository files for spelling mistakes.
 Run `pnpm exec lefthook run pre-push --all-files` to run all checks.
 
 ## Testing

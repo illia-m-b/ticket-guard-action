@@ -55,7 +55,8 @@
     "lint:reuse": "reuse lint",
     "lint:yaml": "yamllint .",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "typos": "typos"
   },
   "dependencies": {
     "@actions/core": "3.0.1",
@@ -75,6 +76,7 @@
     "rollup-plugin-license": "3.7.2",
     "tsdown": "0.23.7",
     "tsrs": "7.1.0-beta.tsrs6",
+    "typos": "aqua:crate-ci/typos@1.53.0",
     "vitest": "5.1.2"
   },
   "devEngines": {

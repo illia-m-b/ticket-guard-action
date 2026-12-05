@@ -63,6 +63,17 @@
       "depNameTemplate": "github/gh-actions-lock",
       "datasourceTemplate": "github-releases",
       "depTypeTemplate": "cli"
+    },
+    {
+      "customType": "regex",
+      "description": "Update aqua CLI tools in package.json",
+      "managerFilePatterns": ["/(^|/)package\\.json$/"],
+      "matchStrings": [
+        "\"[^\"]+\"\\s*:\\s*\"aqua:(?<depName>[A-Za-z0-9._-]+/[A-Za-z0-9._-]+)@(?<currentValue>[0-9]+\\.[0-9]+\\.[0-9]+[^\"\\s]*)\""
+      ],
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v?(?<version>.+)$",
+      "depTypeTemplate": "devDependencies"
     }
   ],
   "packageRules": [
@@ -72,13 +83,14 @@
       "allowedVersions": "!/^2\\.2\\.2$/"
     },
     {
-      "description": "Disable inline SHA pinning for GitHub Actions and workflow CLI binaries",
+      "description": "Disable inline SHA pinning for GitHub Actions and custom regex dependencies",
       "matchManagers": ["github-actions", "custom.regex"],
       "pinDigests": false
     },
     {
       "description": "Batch non-major GitHub Actions and workflow CLI updates on Sunday",
       "matchManagers": ["github-actions", "custom.regex"],
+      "matchFileNames": [".github/workflows/**"],
       "matchUpdateTypes": ["minor", "patch"],
       "groupName": "GitHub Actions workflows",
       "semanticCommitType": "ci",
@@ -88,8 +100,8 @@
       "automerge": false
     },
     {
-      "description": "Batch and automerge stable (1.x+) npm devDependencies on Monday",
-      "matchManagers": ["npm"],
+      "description": "Batch and automerge stable (1.x+) devDependencies on Monday",
+      "matchManagers": ["npm", "custom.regex"],
       "matchDepTypes": ["devDependencies"],
       "matchUpdateTypes": ["minor", "patch"],
       "matchCurrentVersion": "!/^0/",
@@ -114,8 +126,8 @@
       "automerge": false
     },
     {
-      "description": "Batch 0.x npm devDependencies without automerge on Wednesday due to SemVer breaking change risk",
-      "matchManagers": ["npm"],
+      "description": "Batch 0.x devDependencies without automerge on Wednesday due to SemVer breaking change risk",
+      "matchManagers": ["npm", "custom.regex"],
       "matchDepTypes": ["devDependencies"],
       "matchUpdateTypes": ["minor", "patch"],
       "matchCurrentVersion": "/^0/",

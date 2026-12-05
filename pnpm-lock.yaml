@@ -231,6 +231,9 @@ importers:
       tsrs:
         specifier: 7.1.0-beta.tsrs6
         version: 7.1.0-beta.tsrs6
+      typos:
+        specifier: aqua:crate-ci/typos@1.53.0
+        version: aqua:crate-ci/typos@1.53.0
       vitest:
         specifier: 5.1.2
         version: 5.1.2(@types/node@24.19.4)(@vitest/coverage-v8@5.1.2)(vite@8.4.0(@types/node@24.19.4))
@@ -2417,6 +2420,71 @@ packages:
     resolution: {integrity: sha512-k4kX5Up6qA68D0Cby2AK+6+vM5k3qTxe+/3FqhnHRExjY5cfbOnzjQZbP/LXleF8hVoDvDqxlgk9KK83HoBZlQ==}
     engines: {node: '>= 16.0.0'}
 
+  typos@aqua:crate-ci/typos@1.53.0:
+    resolution:
+      type: variations
+      variants:
+        - resolution:
+            archive: tarball
+            bin:
+              typos: typos
+            integrity: sha256-6fetdnM2ZhoitJd+kpvbj+89PR3bYw4MrOZRBY52JoE=
+            type: binary
+            url: https://github.com/crate-ci/typos/releases/download/v1.53.0/typos-v1.53.0-x86_64-unknown-linux-musl.tar.gz
+          targets:
+            - cpu: x64
+              os: linux
+            - cpu: x64
+              os: linux
+              libc: musl
+        - resolution:
+            archive: tarball
+            bin:
+              typos: typos
+            integrity: sha256-g23AULo49yjsjtNey21H0pWaimqfIgA8LawOCOYF9+Y=
+            type: binary
+            url: https://github.com/crate-ci/typos/releases/download/v1.53.0/typos-v1.53.0-aarch64-unknown-linux-musl.tar.gz
+          targets:
+            - cpu: arm64
+              os: linux
+            - cpu: arm64
+              os: linux
+              libc: musl
+        - resolution:
+            archive: tarball
+            bin:
+              typos: typos
+            integrity: sha256-UyTXitjg7gV55RX9+0c8VzC1x267w9qZgy9cSL0I47I=
+            type: binary
+            url: https://github.com/crate-ci/typos/releases/download/v1.53.0/typos-v1.53.0-x86_64-apple-darwin.tar.gz
+          targets:
+            - cpu: x64
+              os: darwin
+        - resolution:
+            archive: tarball
+            bin:
+              typos: typos
+            integrity: sha256-pId+nscGLc1BFaZRhMMUUtvcWfBuQsgeE6IjBxDZJxc=
+            type: binary
+            url: https://github.com/crate-ci/typos/releases/download/v1.53.0/typos-v1.53.0-aarch64-apple-darwin.tar.gz
+          targets:
+            - cpu: arm64
+              os: darwin
+        - resolution:
+            archive: zip
+            bin:
+              typos: typos.exe
+            integrity: sha256-J12R9PaVzSah8pYVTkBz/x77vn673W0EHtXNXdluvxs=
+            type: binary
+            url: https://github.com/crate-ci/typos/releases/download/v1.53.0/typos-v1.53.0-x86_64-pc-windows-msvc.zip
+          targets:
+            - cpu: x64
+              os: win32
+            - cpu: arm64
+              os: win32
+    version: 1.53.0
+    hasBin: true
+
   uc.micro@3.0.0:
     resolution: {integrity: sha512-U3PppEkleoTnIfi8BozMx3yju3qc/L6SwqWo2Sw+54PX+PX0q9I+r1Um5HCmqD7n9VDX5/v3vQH/AjA6deDdtw==}
 
@@ -4576,6 +4644,8 @@ snapshots:
       qs: 6.15.1
       tunnel: 0.0.6
       underscore: 1.13.8
+
+  typos@aqua:crate-ci/typos@1.53.0: {}
 
   uc.micro@3.0.0: {}
 
