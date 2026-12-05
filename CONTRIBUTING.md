@@ -75,21 +75,22 @@ To configure your development environment:
 
 Run these commands locally to verify your changes:
 
-| Command                                       | Purpose                                           |
-| :-------------------------------------------- | :------------------------------------------------ |
-| `pnpm build`                                  | Bundle action assets using [tsdown].              |
-| `pnpm test`                                   | Run test suite and check 100% coverage threshold. |
-| `pnpm test:watch`                             | Run test suite in watch mode.                     |
-| `pnpm lint:ck`                                | Check TypeScript files with [Oxlint].             |
-| `pnpm lint [files...]`                        | Fix autofixable [Oxlint] errors.                  |
-| `pnpm fmt:ck`                                 | Verify [Oxfmt] code formatting.                   |
-| `pnpm fmt [files...]`                         | Format code with [Oxfmt].                         |
-| `pnpm lint:agents`                            | Lint [`AGENTS.md`](AGENTS.md) with [dogent].      |
-| `pnpm lint:md:ck`                             | Check Markdown files with [markdownlint-cli2].    |
-| `pnpm lint:md [--no-globs files...]`          | Fix autofixable [markdownlint-cli2] errors.       |
-| `pnpm lint:reuse`                             | Verify [SPDX][reuse] licensing compliance.        |
-| `pnpm lint:yaml`                              | Lint YAML files with [yamllint].                  |
-| `pnpm exec lefthook run pre-push --all-files` | Run all pre-push verification checks.             |
+| Command                                       | Purpose                                                    |
+| :-------------------------------------------- | :--------------------------------------------------------- |
+| `pnpm build`                                  | Bundle action assets using [tsdown].                       |
+| `pnpm test`                                   | Run test suite and check 100% coverage threshold.          |
+| `pnpm test:watch`                             | Run test suite in watch mode.                              |
+| `pnpm lint:ck`                                | Check TypeScript files with [Oxlint].                      |
+| `pnpm lint [files...]`                        | Fix autofixable [Oxlint] errors.                           |
+| `pnpm fmt:ck`                                 | Verify [Oxfmt] code formatting.                            |
+| `pnpm fmt [files...]`                         | Format code with [Oxfmt].                                  |
+| `pnpm lint:agents`                            | Lint [`AGENTS.md`](AGENTS.md) with [dogent].               |
+| `pnpm lint:md:ck`                             | Check Markdown files with [markdownlint-cli2].             |
+| `pnpm lint:md [--no-globs files...]`          | Fix autofixable [markdownlint-cli2] errors.                |
+| `pnpm lint:reuse`                             | Verify [SPDX][reuse] licensing compliance.                 |
+| `pnpm lint:yaml`                              | Lint YAML files with [yamllint].                           |
+| `pnpm typos`                                  | Check repository files for spelling mistakes with [typos]. |
+| `pnpm exec lefthook run pre-push --all-files` | Run all pre-push verification checks.                      |
 
 ## Pull Request Submission
 
@@ -131,4 +132,5 @@ Before submitting your pull request:
 [runtime-management]: https://pnpm.io/cli/runtime
 [status]: https://github.com/illia-m-b/ticket-guard-action/actions
 [tsdown]: https://tsdown.dev/
+[typos]: https://github.com/crate-ci/typos
 [yamllint]: https://yamllint.readthedocs.io/

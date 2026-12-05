@@ -47,6 +47,8 @@ pre-push:
       group:
         parallel: true
         jobs:
+          - name: typos
+            run: pnpm typos
           - name: lint-agents
             run: pnpm lint:agents
           - name: lint-md-ck
