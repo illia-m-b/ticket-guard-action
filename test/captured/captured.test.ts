@@ -14,6 +14,7 @@ describe('a captured stdout execution wrapper', () => {
     const result = captured(() => {
       process.stdout.write(expected);
     });
+
     expect(
       result,
       'The standard output stream was not captured by the execution wrapper',
@@ -29,6 +30,7 @@ describe('a captured stdout execution wrapper', () => {
     } catch {
       //
     }
+
     expect(
       process.stdout.write.name,
       'Standard output stream write method was not restored after callback threw an error',

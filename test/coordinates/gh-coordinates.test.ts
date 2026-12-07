@@ -53,6 +53,7 @@ describe('a GitHub repository coordinate', () => {
       },
     ])('$title', ({ expected, input, message }) => {
       const coordinates = ghCoordinates(input);
+
       expect(coordinates.normalized(), message).toBe(expected);
     });
   });
@@ -170,6 +171,7 @@ describe('a GitHub repository coordinate', () => {
       },
     ])('$title', ({ input, message }) => {
       const coordinates = ghCoordinates(input);
+
       expect(() => coordinates.normalized(), message).toThrow(
         new TypeError(
           `Invalid repository coordinates: expected ("owner/repo"), got "${input.trim()}"`,

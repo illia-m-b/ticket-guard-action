@@ -13,6 +13,7 @@ describe('a scope verification check', () => {
   it('passes when ticket matches allowlist coordinates', () => {
     const ticket = rpPlain({ owner: 'octo-org', repo: 'app_7x' });
     const actual = ckScope(['octo-org/app_7x'], ticket);
+
     expect(
       actual.valid(),
       'A scope verification check failed when ticket matches allowlist coordinates',
@@ -22,6 +23,7 @@ describe('a scope verification check', () => {
   it('passes when ticket matches dedicated external backlog repository', () => {
     const ticket = rpPlain({ owner: 'octo-org', repo: 'backlog_9z' });
     const actual = ckScope(['octo-org/backlog_9z'], ticket);
+
     expect(
       actual.valid(),
       'A scope verification check failed when ticket matches dedicated backlog repository',
@@ -34,6 +36,7 @@ describe('a scope verification check', () => {
       ['acme-inc/core', 'acme-shared/tickets', 'acme-inc/roadmap'],
       ticket,
     );
+
     expect(
       actual.valid(),
       'A scope verification check failed when ticket matches multi-repository allowlist entry',
@@ -47,6 +50,7 @@ describe('a scope verification check', () => {
       'scope-violation',
       'Scope violation: ticket repository "stranger-danger/fake-issues" is not permitted by scope policy',
     );
+
     expect(
       actual.message(),
       'A scope verification check did not fail when ticket repository is not in allowlist',
@@ -56,6 +60,7 @@ describe('a scope verification check', () => {
   it('fails with scope-violation reason code when check fails', () => {
     const ticket = rpPlain({ owner: 'other-org', repo: 'repo-2' });
     const actual = ckScope(['octo-org/app_7x'], ticket);
+
     expect(
       actual.reason(),
       'A scope verification check did not return scope-violation reason on failure',
@@ -68,6 +73,7 @@ describe('a scope verification check', () => {
       owner: () => 'Octo-Org',
     };
     const actual = ckScope(['octo-org/app_7x'], ticket);
+
     expect(
       actual.valid(),
       'A scope verification check failed when coordinates differ only in letter casing',
@@ -82,6 +88,7 @@ describe('a scope verification check', () => {
       owner: () => 'octo-org',
     };
     const actual = ckScope(['octo-org/app_7x'], ticket);
+
     expect(
       actual.message(),
       'A scope verification check did not fail with coordinates message on TypeError',
@@ -98,6 +105,7 @@ describe('a scope verification check', () => {
       owner: () => 'octo-org',
     };
     const actual = ckScope(['octo-org/app_7x'], ticket);
+
     expect(
       () => actual.valid(),
       'A scope verification check did not rethrow unexpected non-type error',
@@ -114,6 +122,7 @@ describe('a scope verification check', () => {
       owner: () => 'octo-org',
     };
     ckScope(['octo-org/app_7x'], ticket);
+
     expect(
       queried,
       'A scope verification check evaluated coordinates eagerly upon instantiation',

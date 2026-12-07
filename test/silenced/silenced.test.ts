@@ -11,6 +11,7 @@ import { silenced } from './silenced.ts';
 describe('a silenced stdout execution wrapper', () => {
   it('returns the result yielded by the callback', () => {
     const expected = `value-${randomInt(10, 1000)}`;
+
     expect(
       silenced(() => expected),
       'The wrapped callback result was not returned by the execution wrapper',
@@ -26,6 +27,7 @@ describe('a silenced stdout execution wrapper', () => {
     } catch {
       //
     }
+
     expect(
       process.stdout.write.name,
       'Standard output stream write method was not restored after callback threw an error',

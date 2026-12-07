@@ -14,6 +14,7 @@ describe('an assertion check', () => {
       () => true,
       () => ckFailed('scope-violation', 'Should not fail: §_delta-7'),
     );
+
     expect(
       actual.valid(),
       'An assertion check failed when condition is true',
@@ -26,6 +27,7 @@ describe('an assertion check', () => {
       () => false,
       () => failure,
     );
+
     expect(
       actual.message(),
       'An assertion check did not return failure message when condition is false',
@@ -41,6 +43,7 @@ describe('an assertion check', () => {
       },
       () => ckFailed('status-not-allowed', 'Error'),
     );
+
     expect(
       queried,
       'An assertion check evaluated condition eagerly upon instantiation',
