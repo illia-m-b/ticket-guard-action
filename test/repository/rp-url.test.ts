@@ -10,6 +10,7 @@ import { rpUrl } from '#repository/rp-url.ts';
 describe('a repository URL', () => {
   it('defers evaluation until coordinates are accessed', () => {
     const repository = rpUrl('invalid input');
+
     expect(
       repository.owner,
       'Constructing repository coordinates from an invalid input threw eagerly',
@@ -266,6 +267,7 @@ describe('a repository URL', () => {
       },
     ])('$title', ({ expected, input, message }) => {
       const repository = rpUrl(input);
+
       expect(
         { name: repository.name(), owner: repository.owner() },
         message,
@@ -291,6 +293,7 @@ describe('a repository URL', () => {
       },
     ])('$title', ({ expected, input, message }) => {
       const repository = rpUrl(input);
+
       expect(
         { name: repository.name(), owner: repository.owner() },
         message,
@@ -303,6 +306,7 @@ describe('a repository URL', () => {
       const repository = rpUrl(
         'fixes https://github.com/nodejs/node/issues/52109 and resolves https://github.com/eslint/eslint/issues/18900',
       );
+
       expect(
         { name: repository.name(), owner: repository.owner() },
         'The first repository reference was not selected when multiple repository URLs were present in text',
@@ -312,6 +316,7 @@ describe('a repository URL', () => {
     it('processes a ten-thousand character hostile body within performance limits', () => {
       const hostile = `${'ab-cd-'.repeat(1600)} https://github.com/nodejs/node/issues/52109 ${'-cd-ab'.repeat(1600)}`;
       const repository = rpUrl(hostile);
+
       expect(
         { name: repository.name(), owner: repository.owner() },
         'Failed to extract repository coordinates from large hostile text within performance limits',

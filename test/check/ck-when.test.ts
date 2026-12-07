@@ -17,6 +17,7 @@ describe('a conditional check', () => {
       () => positive,
       () => ckFailed('scope-violation', 'Negative branch error'),
     );
+
     expect(
       actual.message(),
       'A conditional check did not delegate to positive check when true',
@@ -30,6 +31,7 @@ describe('a conditional check', () => {
       () => ckOk('Positive branch error'),
       () => negative,
     );
+
     expect(
       actual.message(),
       'A conditional check did not delegate to negative check when false',
@@ -43,6 +45,7 @@ describe('a conditional check', () => {
       () => ckOk(),
       () => failed,
     );
+
     expect(
       actual.reason(),
       'A conditional check did not delegate reason code to underlying check',
@@ -54,6 +57,7 @@ describe('a conditional check', () => {
       () => false,
       () => ckFailed('status-not-allowed', 'Positive error'),
     );
+
     expect(
       actual.valid(),
       'A conditional check did not default to valid check when condition is false and negative check is omitted',
@@ -69,6 +73,7 @@ describe('a conditional check', () => {
       },
       () => ckOk('Executed'),
     );
+
     expect(
       queried,
       'A conditional check evaluated condition eagerly upon instantiation',
